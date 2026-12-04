@@ -1,0 +1,33 @@
+{
+    "ImportSource": {
+        "nx-is-{{SOURCE_NAME}}": {
+            "source_name": "nx-is-{{SOURCE_NAME}}",
+            "provider_class": "Icinga\\Module\\Fileshipper\\ProvidedHook\\Director\\ImportSource",
+            "key_column": "{{KEY_COLUMN}}",
+            "description": "{{SOURCE_DESCRIPTION}}",
+            "modifiers": [],
+            "settings": {
+                "file_format": "csv",
+                "file_name": "/path/to/{{FILE_NAME}}"
+            }
+        }
+    },
+    "SyncRule": {
+        "nx-sr-{{RULE_NAME}}": {
+            "rule_name": "nx-sr-{{RULE_NAME}}",
+            "object_type": "host",
+            "update_policy": "merge",
+            "purge_existing": false,
+            "filter_expression": null,
+            "sync_properties": [
+                {
+                    "source_name": "nx-is-{{SOURCE_NAME}}",
+                    "source_expression": "{{SOURCE_COLUMN}}",
+                    "destination_field": "{{DEST_FIELD}}",
+                    "priority": "1",
+                    "merge_policy": "override"
+                }
+            ]
+        }
+    }
+}

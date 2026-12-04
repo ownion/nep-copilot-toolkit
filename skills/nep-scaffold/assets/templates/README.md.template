@@ -1,0 +1,127 @@
+# {{NEP_DISPLAY_NAME}}
+
+{{NEP_DESCRIPTION}}
+
+# Table of Contents
+
+1. [Prerequisites](#prerequisites)
+2. [Installation](#installation)
+3. [Packet Contents](#packet-contents)
+4. [Usage](#usage)
+
+## Prerequisites
+
+This package can be installed on systems running the software described below. Systems with equivalent components are also suitable for installation.
+
+| Sofware Version | Version |
+| --- | ----------- |
+| NetEye | {{NETEYE_VERSION}}+ |
+| {{DEPENDENCY_NAME}} | {{DEPENDENCY_VERSION}}+ |
+
+##### Required NetEye Modules
+
+| NetEye Module |
+| --- |
+| {{MODULE_NAME}} |
+
+### External dependencies
+
+{{EXTERNAL_DEPENDENCIES}}
+
+## Installation
+
+### Before Installation
+
+{{PRE_INSTALL_INSTRUCTIONS}}
+
+### NEP Installation
+
+To setup Package `{{NEP_NAME}}`, just use the Setup Utility:
+
+```
+nep-setup install {{NEP_NAME}}
+```
+
+After the installation is complete, you can use objects and configure the NEP.
+
+#### Finalizing Installation
+
+{{POST_INSTALL_INSTRUCTIONS}}
+
+## Packet Contents
+
+{{PACKET_CONTENTS_DESCRIPTION}}
+
+### Director/Icinga Objects
+
+{{DIRECTOR_OBJECTS_TABLE}}
+
+#### Host Templates
+
+{{HOST_TEMPLATES_LIST}}
+
+#### Service Templates
+
+{{SERVICE_TEMPLATES_LIST}}
+
+#### Services Sets
+
+{{SERVICE_SETS_LIST}}
+
+#### Command
+
+{{COMMANDS_TABLE}}
+
+#### Notification
+
+{{NOTIFICATIONS_LIST}}
+
+### Automation
+
+{{AUTOMATION_DESCRIPTION}}
+
+Import Sources:
+
+| Name | Type | Linked item |
+| ---- | ---- | ----------- |
+| {{IMPORT_SOURCE_NAME}} | {{IMPORT_SOURCE_TYPE}} | {{IMPORT_SOURCE_LINK}} |
+
+Sync Rules:
+
+| Name | Object's type | Update policy | Linked Import source |
+| ---- | ------------- | ------------- | -------------------- |
+| {{SYNC_RULE_NAME}} | {{SYNC_RULE_TYPE}} | {{SYNC_RULE_POLICY}} | {{SYNC_RULE_SOURCE}} |
+
+Jobs:
+
+| Name | Type | Linked item |
+| ---- | -----| ----------- |
+| {{JOB_NAME}} | {{JOB_TYPE}} | {{JOB_LINK}} |
+
+### Tornado Rules
+
+{{TORNADO_RULES}}
+
+### Dashboard ITOA
+
+{{ITOA_DASHBOARDS}}
+
+### Metrics
+
+{{METRICS_LIST}}
+
+## Usage
+
+{{USAGE_DESCRIPTION}}
+
+### Examples
+
+{{USAGE_EXAMPLES}}
+
+#### Using a host template provided by the NEP
+
+{{HOST_TEMPLATE_USAGE}}
+
+#### Using a service template provided by the NEP
+
+{{SERVICE_TEMPLATE_USAGE}}

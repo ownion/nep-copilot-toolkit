@@ -1,0 +1,19 @@
+{
+    "ServiceSet": {
+        "nx-ss-{{SET_NAME}}": {
+            "object_name": "nx-ss-{{SET_NAME}}",
+            "object_type": "template",
+            "assign_filter": null,
+            "description": "{{SET_DESCRIPTION}}",
+            "services": [
+                {
+                    "object_name": "nx-s-{{SERVICE_NAME}}",
+                    "imports": [
+                        "nx-st-{{SERVICE_TEMPLATE}}"
+                    ],
+                    "vars": {}
+                }
+            ]
+        }
+    }
+}

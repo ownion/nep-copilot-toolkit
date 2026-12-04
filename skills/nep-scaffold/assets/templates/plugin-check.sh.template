@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+
+# {{PLUGIN_DESCRIPTION}}
+#
+# Usage: {{PLUGIN_FILENAME}} [-w WARNING] [-c CRITICAL] [-H HOSTNAME] [OPTIONS]
+#
+# Exit codes:
+#   0 = OK
+#   1 = WARNING
+#   2 = CRITICAL
+#   3 = UNKNOWN
+
+STATE_OK=0
+STATE_WARNING=1
+STATE_CRITICAL=2
+STATE_UNKNOWN=3
+
+# Default thresholds
+WARNING_THRESHOLD=""
+CRITICAL_THRESHOLD=""
+HOSTNAME=""
+
+# --- Argument parsing ---
+
+usage() {
+    echo "Usage: $0 -H <hostname> [-w <warning>] [-c <critical>]"
+    echo ""
+    echo "Options:"
+    echo "  -H  Hostname or IP address"
+    echo "  -w  Warning threshold"
+    echo "  -c  Critical threshold"
+    echo "  -h  Show this help message"
+    exit $STATE_UNKNOWN
+}
+
+while getopts "H:w:c:h" opt; do
+    case $opt in
+        H) HOSTNAME="$OPTARG" ;;
+        w) WARNING_THRESHOLD="$OPTARG" ;;
+        c) CRITICAL_THRESHOLD="$OPTARG" ;;
+        h) usage ;;
+        *) usage ;;
+    esac
+done
+
+if [ -z "$HOSTNAME" ]; then
+    echo "UNKNOWN: Missing required parameter -H (hostname)"
+    exit $STATE_UNKNOWN
+fi
+
+# --- Check logic ---
+
+# TODO: Implement the monitoring check logic here
+# 1. Collect the metric/status you want to monitor
+# 2. Compare against warning and critical thresholds
+# 3. Output result with performance data
+
+VALUE=0  # Replace with actual measured value
+
+# --- Threshold evaluation ---
+
+if [ -n "$CRITICAL_THRESHOLD" ] && [ "$VALUE" -ge "$CRITICAL_THRESHOLD" ]; then
+    echo "CRITICAL: {{CHECK_DESCRIPTION}} is ${VALUE} | {{METRIC_NAME}}=${VALUE};${WARNING_THRESHOLD};${CRITICAL_THRESHOLD};;"
+    exit $STATE_CRITICAL
+fi
+
+if [ -n "$WARNING_THRESHOLD" ] && [ "$VALUE" -ge "$WARNING_THRESHOLD" ]; then
+    echo "WARNING: {{CHECK_DESCRIPTION}} is ${VALUE} | {{METRIC_NAME}}=${VALUE};${WARNING_THRESHOLD};${CRITICAL_THRESHOLD};;"
+    exit $STATE_WARNING
+fi
+
+echo "OK: {{CHECK_DESCRIPTION}} is ${VALUE} | {{METRIC_NAME}}=${VALUE};${WARNING_THRESHOLD};${CRITICAL_THRESHOLD};;"
+exit $STATE_OK

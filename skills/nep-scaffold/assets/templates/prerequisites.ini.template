@@ -1,0 +1,14 @@
+[NEP]
+name = "{{NEP_NAME}}"
+version = "0.0.1"
+
+[System]
+
+[NetEye]
+version = "{{NETEYE_VERSION}}"
+modules = "neteye"
+
+[NetEyeExtensionPacks]
+{{DEPENDENCIES}}
+
+[Director]

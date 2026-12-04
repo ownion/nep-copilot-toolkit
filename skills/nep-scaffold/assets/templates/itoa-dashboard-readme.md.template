@@ -1,0 +1,25 @@
+# {{DASHBOARD_NAME}}
+
+## Description
+
+{{DASHBOARD_DESCRIPTION}}
+
+## Data Source
+
+- **Type**: {{DATASOURCE_TYPE}}
+- **Database/UID**: {{DATASOURCE_UID}}
+
+## Panels
+
+| Panel | Type | Description |
+|-------|------|-------------|
+| {{PANEL_NAME}} | {{PANEL_TYPE}} | {{PANEL_DESCRIPTION}} |
+
+## Installation
+
+This dashboard is automatically imported during NEP installation via the ITOA import mechanism.
+
+## Notes
+
+- Dashboard JSON was exported from Grafana version {{GRAFANA_VERSION}}
+- Refresh interval: {{REFRESH_INTERVAL}}

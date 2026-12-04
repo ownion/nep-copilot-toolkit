@@ -1,0 +1,29 @@
+{
+    "Command": {
+        "nx-c-{{COMMAND_NAME}}": {
+            "arguments": {
+                "-H": {
+                    "description": "Hostname or IP address",
+                    "value": "$address$",
+                    "order": "1"
+                },
+                "-w": {
+                    "description": "Warning threshold",
+                    "value": "$nx_warning$",
+                    "order": "2"
+                },
+                "-c": {
+                    "description": "Critical threshold",
+                    "value": "$nx_critical$",
+                    "order": "3"
+                }
+            },
+            "command": "/neteye/shared/monitoring/plugins/{{PLUGIN_FILENAME}}",
+            "fields": [],
+            "methods_execute": "PluginCheck",
+            "object_name": "nx-c-{{COMMAND_NAME}}",
+            "object_type": "object",
+            "timeout": "60"
+        }
+    }
+}

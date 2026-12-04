@@ -1,0 +1,18 @@
+{
+    "ServiceTemplate": {
+        "nx-st-{{TEMPLATE_NAME}}": {
+            "check_command": "nx-c-{{COMMAND_NAME}}",
+            "check_interval": "300",
+            "max_check_attempts": "3",
+            "object_name": "nx-st-{{TEMPLATE_NAME}}",
+            "object_type": "template",
+            "retry_interval": "60",
+            "use_agent": false,
+            "vars": {
+                "nx_warning": "80",
+                "nx_critical": "90"
+            },
+            "fields": []
+        }
+    }
+}

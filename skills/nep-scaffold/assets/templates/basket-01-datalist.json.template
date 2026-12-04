@@ -1,0 +1,17 @@
+{
+    "DataList": {
+        "[NX] {{LIST_NAME}}": {
+            "list_name": "[NX] {{LIST_NAME}}",
+            "owner": "root",
+            "originalId": "1",
+            "entries": [
+                {
+                    "entry_name": "{{ENTRY_KEY}}",
+                    "entry_value": "{{ENTRY_DISPLAY_VALUE}}",
+                    "format": "string",
+                    "allowed_roles": null
+                }
+            ]
+        }
+    }
+}

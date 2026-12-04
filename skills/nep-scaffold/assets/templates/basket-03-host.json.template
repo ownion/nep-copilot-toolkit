@@ -1,0 +1,15 @@
+{
+    "HostTemplate": {
+        "nx-ht-{{TEMPLATE_NAME}}": {
+            "accept_config": true,
+            "check_command": "hostalive",
+            "check_interval": "60",
+            "max_check_attempts": "3",
+            "object_name": "nx-ht-{{TEMPLATE_NAME}}",
+            "object_type": "template",
+            "retry_interval": "30",
+            "vars": {},
+            "fields": []
+        }
+    }
+}
