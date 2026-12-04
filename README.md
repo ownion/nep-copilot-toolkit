@@ -1,6 +1,6 @@
 # NEP Copilot Toolkit
 
-Agent, skills and instructions for GitHub Copilot to create and document NetEye Extension Packs (NEP).
+Agent, skills and instructions for GitHub Copilot to create and document [NetEye Extension Packs (NEP)](https://github.com/neteye-platform/nep).
 
 ## Contents
 
