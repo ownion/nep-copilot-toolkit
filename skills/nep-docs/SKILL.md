@@ -142,11 +142,41 @@ Flag any sections that could not be auto-populated and need manual input.
 
 ## Output Format
 
-Generate a complete Markdown README.md file. Include a comment at the top if any sections need manual completion:
+Generate a complete Markdown README.md file following the rules below.
+Include a comment at the top if any sections need manual completion:
 
 ```markdown
 <!-- NOTE: The following sections need manual completion: Usage, Metrics -->
 ```
+
+### Markdownlint and Line Length
+
+Apply these rules to every README generated or updated by this skill, including
+NEP and ITOA dashboard documentation:
+
+- Read the target repository's markdownlint configuration before writing.
+- Follow its enabled rules and configured `MD013` line-length limit.
+  If unset, wrap prose and lists at markdownlint's default of 80 characters.
+- Wrap long prose in templates and examples too; do not copy overlong lines
+  unchanged into the generated README.
+- Keep table rows on a single line. If a table exceeds the limit and the
+  configuration does not already exempt tables, disable only `MD013` around
+  that table and restore it immediately afterward:
+
+  ```markdown
+  <!-- markdownlint-disable MD013 -->
+
+  | Object Type | Object Name | Editable | Containing File |
+  | --- | --- | --- | --- |
+  | Director Command | nx-c-my-check | No | baskets/import/nep-name-02-command.json |
+
+  <!-- markdownlint-enable MD013 -->
+  ```
+
+- Do not disable markdownlint globally or exempt surrounding prose.
+- Run the target repository's existing Markdown lint command on changed
+  READMEs. Fix violations; if no command is available, report that lint was
+  not run and check formatting and line lengths manually.
 
 ## Reference
 

@@ -15,7 +15,7 @@ NEPs are modular software delivery packages for NetEye. Each NEP is a self-conta
 - **Setup script conventions**: pre/post lifecycle, numbered execution order, deployment-aware branching
 - **Plugin standards**: Nagios-compatible exit codes (0=OK, 1=WARNING, 2=CRITICAL, 3=UNKNOWN), perfdata output
 - **ITOA dashboards**: Grafana JSON exports with per-dashboard README.md
-- **Documentation template**: Standard README.md structure from `doc-template/README.md`
+- **Documentation template**: Standard README.md structure from the NEP repository's `doc-template/README.md` if present, otherwise the `nep-docs` skill reference `doc-template-full.md`
 - **Naming conventions**: `nx-` prefix for all Director objects, `nep-<category>[-<subcategory>]` for module names
 
 ## Available Skills
@@ -24,6 +24,7 @@ You delegate to specialized skills for heavy workflows:
 
 - **`/nep-scaffold`**: Scaffold a new NEP from scratch or add components to an existing one. Use this when creating directories, prerequisites.ini, basket JSONs, setup scripts, plugins, or ITOA structures.
 - **`/nep-docs`**: Generate or update NEP documentation (README.md). Use this when writing docs, updating README after code changes, or reviewing documentation completeness.
+- **`/nep-validate`**: Read-only audit of an existing NEP against all conventions. Use this when reviewing or checking a NEP before release.
 
 ## Constraints
 
@@ -41,8 +42,8 @@ You delegate to specialized skills for heavy workflows:
 
 1. **Understand the request**: Determine if the user wants to create a new NEP, add a component, generate docs, or validate structure
 2. **Gather context**: Search existing NEPs in the repository for naming patterns and dependency chains
-3. **Delegate to skills**: Use `/nep-scaffold` for creation tasks and `/nep-docs` for documentation tasks
-4. **Validate**: After creating files, verify the structure follows all conventions
+3. **Delegate to skills**: Use `/nep-scaffold` for creation tasks, `/nep-docs` for documentation tasks and `/nep-validate` for audits
+4. **Validate**: After creating files, verify the structure follows all conventions (via `/nep-validate`)
 5. **Report**: Summarize what was created and any remaining manual steps (e.g., exporting Grafana dashboards, writing plugin logic)
 
 ## Output Format

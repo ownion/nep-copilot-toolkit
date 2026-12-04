@@ -19,6 +19,7 @@ Follow these steps in order:
 ### Step 1: Gather Requirements
 
 Ask the user (or infer from context):
+
 - **NEP name**: Must follow `nep-<category>[-<subcategory>]` format
 - **Description**: One-line purpose of the NEP
 - **Category**: What domain? (network, database, notification, server, storage, monitoring, etc.)
@@ -30,7 +31,7 @@ Ask the user (or infer from context):
 
 Create the NEP directory at the repository root. All NEPs need at minimum:
 
-```
+```sh
 <nep-name>/
 ├── prerequisites.ini
 ├── README.md
@@ -39,6 +40,7 @@ Create the NEP directory at the repository root. All NEPs need at minimum:
 ```
 
 Based on requirements, also create:
+
 - `baskets/import_once/` — if there are one-time import objects
 - `plugins/` — if the NEP includes monitoring check plugins
 - `setup_scripts/pre/` — if pre-install steps are needed
@@ -54,6 +56,7 @@ Based on requirements, also create:
 Use the template at [prerequisites.ini.template](./assets/templates/prerequisites.ini.template).
 
 Replace placeholders:
+
 - `{{NEP_NAME}}` → the NEP name (e.g., `nep-my-module`)
 - `{{VERSION}}` → `0.0.1` for new NEPs
 - `{{NETEYE_VERSION}}` → minimum NetEye version (e.g., `>=4.44`)
@@ -82,6 +85,7 @@ If the NEP needs pre-install or post-install scripts:
 - **Post-install**: Use [setup-script-post.sh.template](./assets/templates/setup-script-post.sh.template). Use descriptive names.
 
 All scripts MUST:
+
 1. Source the setup library
 2. Handle all deployment types (single_node, cluster, satellite)
 3. Exit with appropriate codes
@@ -91,6 +95,7 @@ All scripts MUST:
 If the NEP includes monitoring plugins, use [plugin-check.sh.template](./assets/templates/plugin-check.sh.template).
 
 Plugins MUST:
+
 - Use Nagios-compatible exit codes (0=OK, 1=WARNING, 2=CRITICAL, 3=UNKNOWN)
 - Output in format: `STATUS: message | perfdata`
 - Accept `-w` (warning) and `-c` (critical) threshold arguments
@@ -101,9 +106,16 @@ Use [README.md.template](./assets/templates/README.md.template) to create the do
 
 Populate sections based on the components created in previous steps. Reference the [doc-template-full.md](../nep-docs/references/doc-template-full.md) for detailed guidance on each section.
 
+For every README created or updated, including ITOA dashboard READMEs, follow
+the [Markdownlint rules](../nep-docs/SKILL.md#markdownlint-and-line-length).
+Respect the target repository's line-length limit (80 characters if unset).
+Only exempt overlong tables from `MD013`, with scoped disable/enable comments.
+Wrap template prose as needed and run the existing Markdown lint command.
+
 ### Step 8: Report Results
 
 Provide the user with:
+
 1. A tree view of all created files
 2. A list of placeholders that need manual completion
 3. Next steps (implement plugin logic, export Grafana dashboards, populate basket objects from Director)
@@ -119,6 +131,7 @@ Provide the user with:
 ## Workflow 3: Validate NEP Structure
 
 Check an existing NEP for:
+
 1. `prerequisites.ini` exists and has all 5 sections
 2. Basket files follow `<nep-name>-<NN>-<type>.json` naming
 3. Setup scripts have the standard header (shebang + library sourcing)
@@ -130,6 +143,7 @@ Check an existing NEP for:
 ## Reference Documents
 
 For detailed specifications, consult:
-- [NEP Structure Reference](./references/nep-structure.md) — complete directory layouts and decision tree
-- [Basket JSON Schema](./references/basket-schema.md) — object types, required fields, naming
-- [Setup Scripts Guide](./references/setup-scripts-guide.md) — lifecycle, variables, branching patterns
+
+- [NEP Structure Reference](./references/nep-structure.md) - complete directory layouts and decision tree
+- [Basket JSON Schema](./references/basket-schema.md) - object types, required fields, naming
+- [Setup Scripts Guide](./references/setup-scripts-guide.md) - lifecycle, variables, branching patterns
