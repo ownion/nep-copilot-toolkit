@@ -29,13 +29,20 @@ skills-ref validate skills/nep-docs
 
 ## Installation
 
-Copy each folder into the matching location under `~\.copilot`:
+Install the customizations directly from GitHub with Node.js 18 or later:
 
 ```powershell
-Copy-Item agents\* ~\.copilot\agents\ -Recurse
-Copy-Item prompts\* ~\.copilot\prompts\ -Recurse
-Copy-Item skills\* ~\.copilot\skills\ -Recurse
-Copy-Item instructions\* ~\.copilot\instructions\ -Recurse
+npx --yes github:ownion/nep-copilot-toolkit install
+```
+
+The installer copies `agents`, `prompts`, `skills` and `instructions` to
+`~\.copilot`. It replaces files with matching names and leaves other
+customizations untouched. Run the command again to update the toolkit.
+
+To install into a different directory:
+
+```powershell
+npx --yes github:ownion/nep-copilot-toolkit install --target "C:\path\to\.copilot"
 ```
 
 ## Quick Start
