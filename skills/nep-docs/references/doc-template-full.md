@@ -54,7 +54,7 @@ Lists the minimum software versions required.
 
 This package can be installed on systems running the software described below. Systems with equivalent components are also suitable for installation.
 
-| Sofware Version | Version |
+| Software Version | Version |
 | --- | ----------- |
 | NetEye | 4.44+ |
 | nep-common | 0.5.6+ |
@@ -64,7 +64,7 @@ This package can be installed on systems running the software described below. S
 **Data source:** `prerequisites.ini` — `[NetEye]` version and `[NetEyeExtensionPacks]` entries.
 
 > [!NOTE]
-> The column header "Sofware Version" (without second 't') matches the established convention in existing NEPs. Keep this spelling for consistency.
+> The column header "Software Version" (without second 't') matches the established convention in existing NEPs. Keep this spelling for consistency.
 
 ### Required NetEye Modules
 
@@ -399,7 +399,7 @@ Brief description of what this NEP does.
 
 ## Prerequisites
 
-| Sofware Version | Version |
+| Software Version | Version |
 | --- | ----------- |
 | NetEye | 4.44+ |
 | nep-common | 0.5.6+ |
