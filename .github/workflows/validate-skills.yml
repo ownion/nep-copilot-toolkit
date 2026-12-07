@@ -1,0 +1,35 @@
+name: Validate skills
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**", ".github/workflows/validate-skills.yml"]
+  pull_request:
+    paths: ["skills/**", ".github/workflows/validate-skills.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install skills-ref
+        run: >
+          pip install
+          "git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref"
+
+      - name: Validate every skill
+        run: |
+          status=0
+          for dir in skills/*/; do
+            skills-ref validate "$dir" || status=1
+          done
+          exit $status
