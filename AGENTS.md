@@ -6,7 +6,10 @@ This repository is a toolkit of GitHub Copilot customizations for authoring [Net
 
 The repository is installed by copying each top-level folder into `~\.copilot\` (see `README.md`). The pieces work together:
 
-- `agents/nep.agent.md`: the `nep` custom agent. It holds domain knowledge and hard constraints, and delegates to the skills.
+- `agents/nep.agent.md`: the general `nep` custom agent. It holds domain knowledge, hard constraints and model-routing policy.
+- `agents/nep-scaffold.agent.md`: Codex model agent for multi-file NEP scaffolding.
+- `agents/nep-docs.agent.md`: Haiku model agent for README and ITOA documentation.
+- `agents/nep-validate.agent.md`: Haiku model agent for read-only convention audits.
 - `skills/nep-scaffold/`, `skills/nep-docs/`, `skills/nep-validate/`: each has a `SKILL.md`, plus `references/` (schemas and guides) and `assets/templates/` (`*.template` files with placeholders) where needed. `nep-validate` is read-only.
 - `instructions/nep-conventions.instructions.md`: auto-applied (`applyTo: "nep-*/**"`) conventions for files inside a NEP.
 
