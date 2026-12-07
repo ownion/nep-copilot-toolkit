@@ -1,0 +1,23 @@
+{
+  "name": "nep-copilot-toolkit",
+  "version": "0.1.0",
+  "description": "Install NEP Copilot customizations",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ownion/nep-copilot-toolkit.git"
+  },
+  "bin": {
+    "nep-copilot-toolkit": "bin/cli.js"
+  },
+  "files": [
+    "agents/",
+    "bin/",
+    "instructions/",
+    "prompts/",
+    "skills/"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
