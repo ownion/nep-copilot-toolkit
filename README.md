@@ -6,7 +6,10 @@ Agent, skills and instructions for GitHub Copilot to create and document [NetEye
 
 | Path | Description |
 | ------ | ------------- |
-| `agents/nep.agent.md` | Custom agent `nep` for creating and validating NEPs |
+| `agents/nep.agent.md` | General NEP custom agent and model-routing policy |
+| `agents/nep-scaffold.agent.md` | Scaffolding agent using `GPT-5.3-Codex` |
+| `agents/nep-docs.agent.md` | Documentation agent using `Claude Haiku 4.5` |
+| `agents/nep-validate.agent.md` | Read-only validation agent using `Claude Haiku 4.5` |
 | `prompts/` | NEP-focused prompts for quick access to common workflows |
 | `skills/nep-scaffold/` | Skill to scaffold a new NEP (templates and references) |
 | `skills/nep-docs/` | Skill to generate or update NEP README documentation |
