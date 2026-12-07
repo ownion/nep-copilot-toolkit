@@ -1,4 +1,5 @@
 ---
+name: NetEye Extensions Packs (NEP) Agent
 description: "Create new NetEye Extension Packs (NEP) from scratch, scaffold NEP directory structures, generate NEP documentation, and validate NEP module conventions. Use when creating a new NEP, adding components to an existing NEP, or writing/updating NEP README documentation."
 tools: [read, edit, search, execute, agent, todo]
 ---
