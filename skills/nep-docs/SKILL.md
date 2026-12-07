@@ -1,6 +1,9 @@
 ---
 name: nep-docs
 description: "Generate or update NEP documentation (README.md) from existing NEP module structure. Scans baskets, plugins, setup scripts, custom files, and ITOA dashboards to auto-populate documentation tables and sections. Use when writing NEP docs, updating README after changes, or reviewing documentation completeness."
+license: MIT
+metadata:
+  version: "0.1.0"
 ---
 
 # NEP Documentation Generator

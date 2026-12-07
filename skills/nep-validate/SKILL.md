@@ -1,6 +1,9 @@
 ---
 name: nep-validate
 description: "Validate an existing NetEye Extension Pack (NEP) against the NEP conventions: directory layout, prerequisites.ini sections, basket naming and nx- prefixes, setup script headers and deployment branching, plugin exit codes, ITOA dashboards and README. Use when reviewing, auditing or checking a NEP before release."
+license: MIT
+metadata:
+  version: "0.1.0"
 ---
 
 # NEP Validation Skill
@@ -54,9 +57,9 @@ This skill is read-only: report findings, do not modify files unless the user as
 ### ITOA and documentation
 
 - Each `itoa/<DashboardName>/` contains `<DashboardName>.json` and `README.md`
-- `README.md` exists and follows the structure in [doc-template-full.md](../nep-docs/references/doc-template-full.md); every basket, plugin and dashboard in the NEP is documented
+- `README.md` exists and follows the structure in the `nep-docs` skill's `references/doc-template-full.md`; every basket, plugin and dashboard in the NEP is documented
 - Every NEP and ITOA README follows the
-  [Markdownlint rules](../nep-docs/SKILL.md#markdownlint-and-line-length):
+  "Markdownlint and line length" rules of the `nep-docs` skill:
   use the target repository's configuration and line-length limit (80 if unset).
 - Overlong tables may have scoped `markdownlint-disable MD013` and
   `markdownlint-enable MD013` comments; surrounding prose remains checked.
@@ -70,6 +73,8 @@ Provide a table with columns `Result | Area | File | Detail`, then a summary lin
 
 ## Reference Documents
 
-- [NEP Structure Reference](../nep-scaffold/references/nep-structure.md)
-- [Basket JSON Schema](../nep-scaffold/references/basket-schema.md)
-- [Setup Scripts Guide](../nep-scaffold/references/setup-scripts-guide.md)
+Provided by the `nep-scaffold` skill:
+
+- `references/nep-structure.md` - NEP structure reference
+- `references/basket-schema.md` - basket JSON schema
+- `references/setup-scripts-guide.md` - setup scripts guide
