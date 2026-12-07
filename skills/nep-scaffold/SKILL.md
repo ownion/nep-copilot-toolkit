@@ -1,6 +1,9 @@
 ---
 name: nep-scaffold
 description: "Scaffold new NetEye Extension Packs (NEP) with correct directory structure, prerequisites.ini, basket JSONs, setup scripts, plugins, custom files, ITOA dashboards, and README documentation. Use when creating a new NEP from scratch, adding components to a NEP, or generating NEP documentation."
+license: MIT
+metadata:
+  version: "0.1.0"
 ---
 
 # NEP Scaffolding Skill
@@ -104,10 +107,10 @@ Plugins MUST:
 
 Use [README.md.template](./assets/templates/README.md.template) to create the documentation.
 
-Populate sections based on the components created in previous steps. Reference the [doc-template-full.md](../nep-docs/references/doc-template-full.md) for detailed guidance on each section.
+Populate sections based on the components created in previous steps. Use the `nep-docs` skill (its `references/doc-template-full.md`) for detailed guidance on each section.
 
 For every README created or updated, including ITOA dashboard READMEs, follow
-the [Markdownlint rules](../nep-docs/SKILL.md#markdownlint-and-line-length).
+the "Markdownlint and line length" rules of the `nep-docs` skill.
 Respect the target repository's line-length limit (80 characters if unset).
 Only exempt overlong tables from `MD013`, with scoped disable/enable comments.
 Wrap template prose as needed and run the existing Markdown lint command.
