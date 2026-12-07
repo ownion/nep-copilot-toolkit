@@ -5,10 +5,12 @@ Agent, skills and instructions for GitHub Copilot to create and document [NetEye
 ## Contents
 
 | Path | Description |
-|------|-------------|
+| ------ | ------------- |
 | `agents/nep.agent.md` | Custom agent `nep` for creating and validating NEPs |
+| `prompts/` | NEP-focused prompts for quick access to common workflows |
 | `skills/nep-scaffold/` | Skill to scaffold a new NEP (templates and references) |
 | `skills/nep-docs/` | Skill to generate or update NEP README documentation |
+| `skills/nep-validate/` | Skill to validate NEP structure and conventions |
 | `instructions/nep-conventions.instructions.md` | NEP module conventions |
 
 ## Agent Skills standard
@@ -17,9 +19,9 @@ The skills in `skills/` follow the [Agent Skills](https://agentskills.io/specifi
 
 Validate the skills with the reference library (CI runs the same check on every push and pull request touching `skills/`, see `.github/workflows/validate-skills.yml`):
 
-```powershell
+```sh
 pip install "git+https://github.com/agentskills/agentskills.git#subdirectory=skills-ref"
-skills-ref validate skills\nep-docs
+skills-ref validate skills/nep-docs
 ```
 
 ## Installation
@@ -28,6 +30,16 @@ Copy each folder into the matching location under `~\.copilot`:
 
 ```powershell
 Copy-Item agents\* ~\.copilot\agents\ -Recurse
+Copy-Item prompts\* ~\.copilot\prompts\ -Recurse
 Copy-Item skills\* ~\.copilot\skills\ -Recurse
 Copy-Item instructions\* ~\.copilot\instructions\ -Recurse
 ```
+
+## Quick Start
+
+After installation, type `/nep-` in VS Code Chat to see available prompts:
+
+- `/nep-release-ready` - Pre-release validation
+- `/nep-conventions-help` - Quick reference for naming rules
+
+For more details, see `/nep-index.md` in the `prompts/` folder.
