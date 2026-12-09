@@ -112,10 +112,10 @@ Use the [documentation template](./references/doc-template-full.md) as the struc
 Section-by-section assembly:
 
 | Section | Data Source |
-|---------|-----------|
-| Title & Description | `prerequisites.ini` [NEP] name + user-provided description |
-| Prerequisites table | `prerequisites.ini` [NetEye] + [NetEyeExtensionPacks] |
-| Required Modules | `prerequisites.ini` [NetEye] modules |
+| --------- | ----------- |
+| Title & Description | `prerequisites.ini` NEP name + user-provided description |
+| Prerequisites table | `prerequisites.ini` `[NetEye]` + `[NetEyeExtensionPacks]` |
+| Required Modules | `prerequisites.ini` `[NetEye]` modules |
 | External Dependencies | User-provided or "None" |
 | Installation | Standard template with NEP name |
 | Director/Icinga Objects | Basket JSONs + custom_files `.conf` inspection |
@@ -183,4 +183,5 @@ NEP and ITOA dashboard documentation:
 
 ## Reference
 
-For the complete documentation template with all sections and formatting guidance, see [doc-template-full.md](./references/doc-template-full.md).
+For the complete documentation template with all sections and formatting guidance,
+see [doc-template-full.md](./references/doc-template-full.md).
