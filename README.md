@@ -1,5 +1,12 @@
 # NEP Copilot Toolkit
 
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fownion%2Fnep-copilot-toolkit%2Frefs%2Fheads%2Fmain%2Fpackage.json&query=%24.version&label=Version)
+[![Skills](https://img.shields.io/badge/Skills-3-brightgreen?logo=agentskills)](/skills/)
+[![Agents](https://img.shields.io/badge/Agents-4-brightgreen?logo=agentskills)](/agents/)
+[![Instructions](https://img.shields.io/badge/Instructions-1-brightgreen?logo=agentskills)](/instructions/)
+[![Prompts](https://img.shields.io/badge/Prompts-1-brightgreen?logo=agentskills)](/prompts/)
+
 Agent, skills and instructions for GitHub Copilot to create and document [NetEye Extension Packs (NEP)](https://github.com/neteye-platform/nep).
 
 ## Contents
